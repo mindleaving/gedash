@@ -69,12 +69,13 @@ namespace CentralMonitorGUI.ViewModels
 
         private async Task LoadVitalSignDataForTimeRange(Range<DateTime> timeRange)
         {
-            var sensorTypes = new[] {SensorType.SpO2, SensorType.Ecg, SensorType.BloodPressure, SensorType.Respiration, SensorType.tCO2 }; // TODO
+            var sensorTypes = new[] {SensorType.SpO2, SensorType.Ecg, SensorType.BloodPressure, SensorType.Respiration, SensorType.tCO2, SensorType.NeoDoppler }; // TODO
             var vitalSignTypes = new[]
             {
                 VitalSignType.SpO2, VitalSignType.HeartRate, VitalSignType.RespirationRate,
                 VitalSignType.SystolicBloodPressure, VitalSignType.DiastolicBloodPressure, VitalSignType.MeanArterialPressure,
-                VitalSignType.pCO2, VitalSignType.pO2
+                VitalSignType.pCO2, VitalSignType.pO2,
+                VitalSignType.ResistiveIndex, VitalSignType.PulsatilityIndex
             };
             var vitalSignData = await Task.Run(() =>
                 historyLoader.GetVitalSignDataInRange(patientInfo, timeRange, sensorTypes, vitalSignTypes));

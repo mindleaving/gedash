@@ -125,17 +125,20 @@ namespace CentralMonitorGUI.ViewModels
 
         private Dictionary<VitalSignType, Axis> CreateVitalSignTypeAxes()
         {
-            var bloodPressureAxis = CreateYAxis("NiBP", "mmHg", 75, 0, 200);
+            var bloodPressureAxis = CreateYAxis("NiBP", "mmHg", 75, 0, 120); // Hack: Changed for premature babies. Change back to 200 for adults.
+            var percentageAxis = CreateYAxis("SpO2 / indices", "%", 25, 0, 102);
             return new Dictionary<VitalSignType, Axis>
             {
                 { VitalSignType.HeartRate, CreateYAxis("HR","1/min", 0, 0, 200) },
-                { VitalSignType.RespirationRate, CreateYAxis("RR", "1/min", 50, 0, 50) },
-                { VitalSignType.SpO2, CreateYAxis("SpO2", "%", 25, 50, 102) },
+                { VitalSignType.SpO2, percentageAxis },
+                { VitalSignType.RespirationRate, CreateYAxis("RR", "1/min", 50, 0, 70) },
                 { VitalSignType.SystolicBloodPressure, bloodPressureAxis },
                 { VitalSignType.DiastolicBloodPressure, bloodPressureAxis },
                 { VitalSignType.MeanArterialPressure, bloodPressureAxis },
                 { VitalSignType.pCO2, bloodPressureAxis },
                 { VitalSignType.pO2, bloodPressureAxis },
+                { VitalSignType.PulsatilityIndex, percentageAxis },
+                { VitalSignType.ResistiveIndex, percentageAxis },
             };
         }
 

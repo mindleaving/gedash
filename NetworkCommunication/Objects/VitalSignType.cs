@@ -12,6 +12,8 @@
         MeanArterialPressure,
         Temperature,
         pCO2,
-        pO2
+        pO2,
+        ResistiveIndex,
+        PulsatilityIndex,
     }
 }

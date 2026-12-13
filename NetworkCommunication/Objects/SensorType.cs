@@ -16,6 +16,7 @@
         
         
         tCO2,
+        NeoDoppler,
 
         Undefined,
         Raw

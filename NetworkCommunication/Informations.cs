@@ -8,7 +8,7 @@ namespace NetworkCommunication
     {
         public const int SensorBatchesPerSecond = 60;
 
-        public static readonly Dictionary<SensorType, int> SensorBatchSizes = new Dictionary<SensorType, int>
+        public static readonly Dictionary<SensorType, int> SensorBatchSizes = new()
         {
             { SensorType.EcgLeadI, 4},
             { SensorType.EcgLeadII, 4},
@@ -20,7 +20,7 @@ namespace NetworkCommunication
             { SensorType.Raw, 1}
         };
 
-        public static readonly Dictionary<SensorType, short> SensorWaveformCode = new Dictionary<SensorType, short>
+        public static readonly Dictionary<SensorType, short> SensorWaveformCode = new()
         {
             { SensorType.EcgLeadI, 1803},
             { SensorType.EcgLeadII, 2059},
@@ -30,7 +30,7 @@ namespace NetworkCommunication
             { SensorType.SpO2, 9993}
         };
 
-        public static readonly Dictionary<SensorType, uint> SensorVitalSignCode = new Dictionary<SensorType, uint>
+        public static readonly Dictionary<SensorType, uint> SensorVitalSignCode = new()
         {
             { SensorType.Ecg, 0x00013ac0},
             { SensorType.EcgLeadI, 0x000156c0},
@@ -88,36 +88,25 @@ namespace NetworkCommunication
 
         public static IList<VitalSignType> VitalSignTypesForSensor(SensorType sensorType)
         {
-            switch (sensorType)
+            return sensorType switch
             {
-                case SensorType.Ecg:
-                    return new List<VitalSignType>
-                    {
-                        VitalSignType.HeartRate,
-                        VitalSignType.VentricularExtraSystoles,
-                        VitalSignType.UnknownEcgParameter
-                    };
-                case SensorType.EcgLeadI:
-                case SensorType.EcgLeadII:
-                case SensorType.EcgLeadIII:
-                case SensorType.EcgLeadPrecordial:
-                    return new List<VitalSignType>();
-                case SensorType.Respiration:
-                    return new List<VitalSignType> { VitalSignType.RespirationRate };
-                case SensorType.BloodPressure:
-                    return new List<VitalSignType>
-                    {
-                        VitalSignType.MeanArterialPressure,
-                        VitalSignType.SystolicBloodPressure, 
-                        VitalSignType.DiastolicBloodPressure
-                    };
-                case SensorType.SpO2:
-                    return new[] {VitalSignType.SpO2, VitalSignType.HeartRate};
-                case SensorType.Temperature:
-                    return new[] {VitalSignType.Temperature};
-                default:
-                    return new List<VitalSignType>();
-            }
+                SensorType.Ecg => [
+                    VitalSignType.HeartRate,
+                    VitalSignType.VentricularExtraSystoles,
+                    VitalSignType.UnknownEcgParameter
+                ],
+                SensorType.EcgLeadI or SensorType.EcgLeadII or SensorType.EcgLeadIII or SensorType.EcgLeadPrecordial => [],
+                SensorType.Respiration => [ VitalSignType.RespirationRate ],
+                SensorType.BloodPressure => [
+                    VitalSignType.MeanArterialPressure,
+                    VitalSignType.SystolicBloodPressure,
+                    VitalSignType.DiastolicBloodPressure
+                ],
+                SensorType.SpO2 => [VitalSignType.SpO2, VitalSignType.HeartRate],
+                SensorType.Temperature => [VitalSignType.Temperature],
+                SensorType.NeoDoppler => (IList<VitalSignType>) [VitalSignType.ResistiveIndex, VitalSignType.PulsatilityIndex],
+                _ => []
+            };
         }
 
         public static TimeSpan SensorTypeSampleTime(SensorType sensorType)
